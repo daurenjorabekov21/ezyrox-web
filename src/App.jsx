@@ -2,7 +2,7 @@
 import React from "react"
 import { Route, Routes } from "react-router-dom"
 import Mainlayout from "./layout/Mainlayout"
-import Home from "./page/home/Home"
+import Home from "./page/about/home/Home"
 import About from "./page/about/About"
 import Contact from "./page/contact/Contact"
 import Services from "./page/services/Services"

@@ -1,70 +1,179 @@
-import React, { useState } from "react";
+import React, { useState } from 'react'
+import bugatti_img from "../../assets/bugatti_img.jpg"
+import gelik_img from "../../assets/gelik_img.jpg"
+import nissan_img from "../../assets/nissan_img.jpg"
+import mesressades_img from "../../assets/mesressades_img.jpg"
+import { Box, Button, Dialog, Stack, Typography } from "@mui/material"
 
-function Services() {
-  const [tanlangan, setTanlangan] = useState("");
+export default function Services() {
+  const [ochiq, setOchiq] = useState(false)
+  const [tanlangan, setTanlangan] = useState(null)
+
+  const chiroqlar = [
+    "#ef4444", "#22c55e", "#3b82f6", "#f59e0b",
+    "#ec4899", "#06b6d4", "#ef4444", "#22c55e",
+    "#3b82f6", "#f59e0b", "#ec4899", "#06b6d4"
+  ]
+
+  const qorlar = [
+    { left: "5%", delay: "0.1s", size: "16px", duration: "7.6s" },
+    { left: "16%", delay: "1.3s", size: "21px", duration: "9.0s" },
+    { left: "28%", delay: "0.8s", size: "15px", duration: "8.2s" },
+    { left: "40%", delay: "2.0s", size: "22px", duration: "9.4s" },
+    { left: "52%", delay: "1.1s", size: "18px", duration: "7.9s" },
+    { left: "64%", delay: "2.5s", size: "20px", duration: "8.7s" },
+    { left: "76%", delay: "0.6s", size: "17px", duration: "8.4s" },
+    { left: "88%", delay: "1.7s", size: "22px", duration: "9.2s" }
+  ]
 
   const xizmatlar = [
     {
       id: 1,
-      nomi: "Veb-sayt yaratish",
-      narx: "1 500 000 so‘m",
-      izoh: "Zamonaviy, tezkor va barcha qurilmalarga mos sayt tayyorlab beramiz."
+      nomi: "BAYRAMONA YETKAZIB BERISH",
+      tavsif: "🎄 Tanlangan mashinani bayramona bezak bilan manzilga yetkazish.",
+      narx: "Maxsus bayram taklifi",
+      rasm: bugatti_img
     },
     {
       id: 2,
-      nomi: "Dizayn (UI/UX)",
-      narx: "800 000 so‘m",
-      izoh: "Sayt va ilovalar uchun chiroyli, qulay va ko‘zga yoqimli ko‘rinish."
+      nomi: "QISHKI TEXNIK KO‘RIK",
+      tavsif: "❄️ Qish va bayram safarlariga to‘liq tayyorlash va tekshiruv.",
+      narx: "Bayramona paket",
+      rasm: gelik_img
     },
     {
       id: 3,
-      nomi: "Saytni ulash va joylash",
-      narx: "400 000 so‘m",
-      izoh: "Tayyor saytni internetga chiqarish, domen va xostingni sozlash."
+      nomi: "SOVG‘A QILISH XIZMATI",
+      tavsif: "🎁 Yaqinlaringiz uchun bayramona tabrik va maxsus rasmiylashtirish.",
+      narx: "Bayramona sovg‘a",
+      rasm: nissan_img
     },
     {
       id: 4,
-      nomi: "Texnik yordam",
-      narx: "300 000 so‘m",
-      izoh: "Saytdagi xatolarni tuzatish, yangilash va doimiy qo‘llab-quvvatlash."
+      nomi: "VIP BAYRAM SAYRI",
+      tavsif: "✨ Bayram oqshomlarida qulay va yuqori darajadagi xizmat.",
+      narx: "Yangi yil aksiyasi",
+      rasm: mesressades_img
     }
-  ];
+  ]
+
+  function modalOch(xizmat) {
+    setTanlangan(xizmat)
+    setOchiq(true)
+  }
 
   return (
-    <div style={{ padding: "40px 20px", fontFamily: "sans-serif", backgroundColor: "#f8fafc" }}>
-      
-      {/* SARLAVHA */}
-      <div style={{ textAlign: "center", marginBottom: "35px" }}>
-        <h1 style={{ fontSize: "36px", color: "#1e293b", margin: "0 0 10px" }}>
-          Bizning Xizmatlar
+    <div
+      style={{
+        position: "relative",
+        overflow: "hidden",
+        padding: "20px 16px 48px",
+        backgroundColor: "#f8fafc",
+        maxWidth: "100%",
+        boxSizing: "border-box"
+      }}
+    >
+      <style>
+        {`
+          @keyframes qorYogishServices {
+            0% {
+              transform: translateY(-25px) rotate(0deg);
+              opacity: 0.95;
+            }
+            100% {
+              transform: translateY(105vh) rotate(180deg);
+              opacity: 0.2;
+            }
+          }
+
+          @keyframes chiroqMiltillashServices {
+            0%, 100% {
+              transform: scale(1);
+              opacity: 1;
+            }
+            50% {
+              transform: scale(1.25);
+              opacity: 0.55;
+            }
+          }
+        `}
+      </style>
+
+      {/* QOR YOG‘ISHI */}
+      {qorlar.map((qor, index) => (
+        <span
+          key={index}
+          style={{
+            position: "fixed",
+            top: "-25px",
+            left: qor.left,
+            fontSize: qor.size,
+            color: "#38bdf8",
+            pointerEvents: "none",
+            zIndex: 1,
+            animation: `qorYogishServices ${qor.duration} linear infinite`,
+            animationDelay: qor.delay
+          }}
+        >
+          ❄
+        </span>
+      ))}
+
+      {/* KATTA BAYRAMONA SERVICES BANNERI */}
+      <div
+        style={{
+          position: "relative",
+          zIndex: 2,
+          maxWidth: "960px",
+          margin: "0 auto 24px",
+          padding: "22px 18px",
+          borderRadius: "16px",
+          backgroundColor: "#ffffff",
+          border: "3px solid #2563eb",
+          boxShadow: "0 8px 24px rgba(37, 99, 235, 0.12)",
+          textAlign: "center",
+          boxSizing: "border-box"
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            justifyContent: "center",
+            gap: "12px",
+            marginBottom: "14px"
+          }}
+        >
+          {chiroqlar.map((rang, i) => (
+            <span
+              key={i}
+              style={{
+                width: "14px",
+                height: "14px",
+                borderRadius: "50%",
+                backgroundColor: rang,
+                display: "inline-block",
+                animation: `chiroqMiltillashServices 1.4s ease-in-out infinite`,
+                animationDelay: `${i * 0.15}s`
+              }}
+            />
+          ))}
+        </div>
+
+        <h1 style={{ margin: 0, fontSize: "24px", color: "#dc2626" }}>
+          🎁 XIZMATLAR — YANGI YIL BAYRAMI! 🎄
         </h1>
-        <p style={{ fontSize: "17px", color: "#64748b", margin: 0 }}>
-          O‘zingizga mos xizmatni tanlang va buyurtma bering
+        <p style={{ margin: "8px 0 0", fontSize: "14px", color: "#15803d", fontWeight: "600" }}>
+          ❄️ Bayram shukuhida eng qulay va tezkor xizmatlar! ✨
         </p>
       </div>
 
-      {/* TANLANGAN XIZMAT XABARI */}
-      {tanlangan && (
-        <div
-          style={{
-            maxWidth: "600px",
-            margin: "0 auto 25px",
-            backgroundColor: "#dbeafe",
-            color: "#1e40af",
-            padding: "14px",
-            borderRadius: "10px",
-            textAlign: "center",
-            fontWeight: "bold"
-          }}
-        >
-          Tanlangan xizmat: {tanlangan}
-        </div>
-      )}
-
-      {/* KARTALAR QATORI */}
+      {/* BAYRAMONA XIZMATLAR KARTALARI */}
       <div
         style={{
-          maxWidth: "1000px",
+          position: "relative",
+          zIndex: 2,
+          maxWidth: "960px",
           margin: "0 auto",
           display: "flex",
           flexWrap: "wrap",
@@ -76,51 +185,108 @@ function Services() {
           <div
             key={item.id}
             style={{
-              backgroundColor: "white",
-              width: "260px",
-              padding: "24px",
+              backgroundColor: "#ffffff",
+              width: "290px",
+              maxWidth: "100%",
+              padding: "16px",
               borderRadius: "14px",
-              boxShadow: "0 4px 14px rgba(0,0,0,0.06)",
+              border: "2px solid #e2e8f0",
+              boxShadow: "0 4px 14px rgba(0,0,0,0.07)",
+              boxSizing: "border-box",
               display: "flex",
               flexDirection: "column",
               justifyContent: "space-between",
-              gap: "12px",
-              boxSizing: "border-box"
+              gap: "10px"
             }}
           >
-            <div>
-              <h3 style={{ margin: "0 0 8px", color: "#0f172a", fontSize: "20px" }}>
-                {item.nomi}
-              </h3>
-              <p style={{ margin: "0 0 12px", color: "#2563eb", fontWeight: "bold", fontSize: "17px" }}>
-                {item.narx}
-              </p>
-              <p style={{ margin: 0, color: "#475569", fontSize: "14px", lineHeight: "1.5" }}>
-                {item.izoh}
-              </p>
+            <img
+              src={item.rasm}
+              alt={item.nomi}
+              style={{
+                width: "100%",
+                height: "160px",
+                objectFit: "cover",
+                borderRadius: "10px",
+                display: "block"
+              }}
+            />
+
+            <h3 style={{ margin: "4px 0 0", fontSize: "16px", color: "#0f172a" }}>
+              🎄 {item.nomi}
+            </h3>
+
+            <p style={{ margin: 0, fontSize: "13px", color: "#475569", lineHeight: "1.5" }}>
+              {item.tavsif}
+            </p>
+
+            <div style={{ fontSize: "13px", fontWeight: "bold", color: "#dc2626" }}>
+              {item.narx}
             </div>
 
-            <button
-              onClick={() => setTanlangan(item.nomi + " (" + item.narx + ")")}
+            <Button
+              variant="contained"
+              onClick={() => modalOch(item)}
               style={{
-                padding: "11px",
-                borderRadius: "8px",
-                border: "none",
-                backgroundColor: "#2563eb",
-                color: "white",
-                fontWeight: "bold",
-                cursor: "pointer",
-                marginTop: "8px"
+                marginTop: "6px",
+                width: "100%",
+                backgroundColor: "#dc2626",
+                fontWeight: "bold"
               }}
             >
-              Tanlash
-            </button>
+              TANLASH 🎉
+            </Button>
           </div>
         ))}
       </div>
 
-    </div>
-  );
-}
+      {/* MODAL OYNA */}
+      <Dialog open={ochiq} onClose={() => setOchiq(false)} fullWidth maxWidth="xs">
+        <Box sx={{ p: "20px", backgroundColor: "#ffffff", color: "#0f172a", border: "2px solid #dc2626" }}>
+          <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", mb: "14px" }}>
+            <Typography variant="h6" style={{ fontWeight: "bold", color: "#dc2626" }}>
+              {tanlangan ? `🎄 ${tanlangan.nomi}` : "BAYRAM XIZMATI"}
+            </Typography>
+            <Button
+              onClick={() => setOchiq(false)}
+              sx={{ p: "6px 12px", backgroundColor: "#ef4444", color: "#ffffff" }}
+            >
+              CHIQISH
+            </Button>
+          </Stack>
 
-export default Services;
+          {tanlangan && (
+            <Box style={{ color: "#334155", lineHeight: "1.6" }}>
+              <img
+                src={tanlangan.rasm}
+                alt={tanlangan.nomi}
+                style={{
+                  width: "100%",
+                  height: "180px",
+                  objectFit: "cover",
+                  borderRadius: "8px",
+                  marginBottom: "12px",
+                  display: "block"
+                }}
+              />
+              <div>{tanlangan.tavsif}</div>
+              <div style={{ marginTop: "8px", fontWeight: "bold", color: "#15803d" }}>
+                {tanlangan.narx}
+              </div>
+              <Button
+                variant="contained"
+                style={{
+                  marginTop: "16px",
+                  width: "100%",
+                  backgroundColor: "#16a34a",
+                  fontWeight: "bold"
+                }}
+              >
+                BAYRAMGA BUYURTMA BERISH 🎁
+              </Button>
+            </Box>
+          )}
+        </Box>
+      </Dialog>
+    </div>
+  )
+}
