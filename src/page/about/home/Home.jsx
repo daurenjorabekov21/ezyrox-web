@@ -16,6 +16,9 @@ export default function Home() {
   const [ball, setBall] = useState(0);
   const [qutiXabar, setQutiXabar] = useState("🎁 3 ta qutidan birini tanla — omadingni sina!");
   const [qidiruv, setQidiruv] = useState("");
+  const [savolRaqami, setSavolRaqami] = useState(1);
+  const [tanlov1, setTanlov1] = useState("");
+  const [natija, setNatija] = useState("");
 
   const chiroqlar = [
     "#ff2a5f", "#00e676", "#00b0ff", "#ffea00",
@@ -120,6 +123,22 @@ export default function Home() {
     }
   }
 
+  function javobBerish(javob) {
+    if (savolRaqami === 1) {
+      setTanlov1(javob);
+      setSavolRaqami(2);
+    } else {
+      if (tanlov1 === "TEZLIK" && javob === "BAYRAM") {
+        setNatija("🏆 Senga BUGATTI yoki LAMBORGHINI mos! Yangi yilda yashin tezligida omad kelsin!");
+      } else if (javob === "QISH") {
+        setNatija("❄️ Senga GELIK mos! Har qanday qor va qishki yo‘llarda ishonchli hamroh!");
+      } else {
+        setNatija("🎁 Senga BMW M5 yoki MERSEDES mos! Bayramda qulaylik va kuch birga!");
+      }
+      setSavolRaqami(1);
+    }
+  }
+
   const korinadiganMashinalar = mashinalar.filter((m) => {
     const turMos = turFilter === "HAMMASI" || m.tur === turFilter;
     const nomMos = m.nomi.toLowerCase().includes(qidiruv.toLowerCase());
@@ -143,7 +162,7 @@ export default function Home() {
         overflow: "hidden",
         width: "100%",
         minHeight: "100vh",
-        padding: "32px 24px 90px",
+        padding: "32px 24px 60px",
         background: "linear-gradient(180deg, #0f172a 0%, #1e1b4b 45%, #0f172a 100%)",
         color: "#ffffff",
         maxWidth: "100%",
@@ -260,7 +279,7 @@ export default function Home() {
         `}
       </style>
 
-      {/* TEPADAN TUSHADIGAN 72 TA ANIMATSIYALI ZARRA */}
+      {/* TEPADAN TUSHADIGAN 72 TA ZARRA */}
       {tushadiganlar.map((item) => (
         <span
           key={item.id}
@@ -333,7 +352,7 @@ export default function Home() {
           <span style={{ display: "inline-block", animation: "aylanishAnim 6s linear infinite" }}>
             ❄
           </span>{" "}
-          YANGI YIL — SUPER ANIMATSIYA SHOU!{" "}
+          YANGI YIL — SUPER BAYRAM SHOU!{" "}
           <span style={{ display: "inline-block", animation: "aylanishAnim 6s linear infinite" }}>
             🎄
           </span>
@@ -384,7 +403,7 @@ export default function Home() {
             animation: "yuguruvchiMatn 14s linear infinite"
           }}
         >
-          🎄 YANGI YIL MUBORAK! • 🎁 SOVG‘A QUTILARINI OCH • 🚗 SUPER MASHINALARNI KO‘R • ✨ HARAKAT VA BAYRAM KAYFIYATI • 🎆
+          🎄 YANGI YIL MUBORAK! • 🎁 SOVG‘A QUTILARINI OCH • 🚗 SUPER MASHINALARNI KO‘R • 🎯 VIKTORINADA QATNASH • 🎆
         </div>
       </div>
 
@@ -599,6 +618,117 @@ export default function Home() {
         ))}
       </div>
 
+      {/* BAYRAM VIKTORINASI */}
+      <div
+        style={{
+          position: "relative",
+          zIndex: 2,
+          maxWidth: "1360px",
+          margin: "36px auto 0",
+          padding: "28px 20px",
+          borderRadius: "22px",
+          backgroundColor: "#1e293b",
+          border: "2px solid #f43f5e",
+          textAlign: "center",
+          boxSizing: "border-box"
+        }}
+      >
+        <h2 style={{ margin: "0 0 8px", color: "#fda4af", fontSize: "24px" }}>
+          🎯 BAYRAM VIKTORINASI: SENGA QAYSI MASHINA MOS?
+        </h2>
+
+        <p style={{ margin: "0 0 16px", color: "#e2e8f0", fontSize: "15px" }}>
+          {savolRaqami === 1
+            ? "1-savol: Senga nima muhimroq — yuqori TEZLIKmi yoki QULAYLIK?"
+            : "2-savol: Qaysi muhitni ko‘proq yoqtirasan — QORLI QISHmi yoki BAYRAM SHOU?"}
+        </p>
+
+        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "12px" }}>
+          {savolRaqami === 1 ? (
+            <>
+              <Button
+                variant="contained"
+                onClick={() => javobBerish("TEZLIK")}
+                style={{ backgroundColor: "#ef4444", fontWeight: "bold" }}
+              >
+                ⚡ TEZLIK
+              </Button>
+              <Button
+                variant="contained"
+                onClick={() => javobBerish("QULAYLIK")}
+                style={{ backgroundColor: "#3b82f6", fontWeight: "bold" }}
+              >
+                🛋️ QULAYLIK
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button
+                variant="contained"
+                onClick={() => javobBerish("QISH")}
+                style={{ backgroundColor: "#06b6d4", color: "#0f172a", fontWeight: "bold" }}
+              >
+                ❄️ QORLI QISH
+              </Button>
+              <Button
+                variant="contained"
+                onClick={() => javobBerish("BAYRAM")}
+                style={{ backgroundColor: "#facc15", color: "#0f172a", fontWeight: "bold" }}
+              >
+                🎆 BAYRAM SHOU
+              </Button>
+            </>
+          )}
+        </div>
+
+        {natija && (
+          <div
+            style={{
+              marginTop: "18px",
+              padding: "14px",
+              borderRadius: "12px",
+              backgroundColor: "#0f172a",
+              border: "1px solid #4ade80",
+              color: "#4ade80",
+              fontWeight: "bold",
+              fontSize: "15px"
+            }}
+          >
+            {natija}
+          </div>
+        )}
+      </div>
+
+      {/* PASTKI BAYRAMONA YAKUNIY BLOK */}
+      <div
+        style={{
+          position: "relative",
+          zIndex: 2,
+          maxWidth: "1360px",
+          margin: "32px auto 0",
+          padding: "24px",
+          borderRadius: "20px",
+          backgroundColor: "#1e293b",
+          border: "2px solid #facc15",
+          textAlign: "center",
+          boxSizing: "border-box"
+        }}
+      >
+        <div style={{ fontSize: "20px", fontWeight: "bold", color: "#facc15" }}>
+          🎄 YANGI YIL BAYRAMI MUBORAK BO‘LSIN! 🎆
+        </div>
+        <p style={{ margin: "6px 0 14px", color: "#cbd5e1", fontSize: "14px" }}>
+          Saytni ko‘rib chiqding — endi bemalol GitHub va Vercelga joylasak ham bo‘ladi!
+        </p>
+        <Button
+          variant="outlined"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          style={{ borderColor: "#facc15", color: "#facc15", fontWeight: "bold" }}
+        >
+          TEPAGACHA ⬆️
+        </Button>
+      </div>
+
       {/* MASHINA MODAL */}
       <Dialog open={opendialog} onClose={() => setopendialog(false)} fullWidth maxWidth="xs">
         <Box sx={{ p: "20px", backgroundColor: "#1e293b", color: "#ffffff", border: "2px solid #facc15" }}>
@@ -673,4 +803,4 @@ export default function Home() {
       </Dialog>
     </div>
   );
-}
+}   
