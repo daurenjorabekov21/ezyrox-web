@@ -14,35 +14,35 @@ export default function Home() {
   const mashinalar = [
     {
       id: 1,
-      nomi: "BUGATTI",
-      tavsif: "Kuchli sport sedani va zamonaviy",
+      nomi: "BUGATTI CHIRON",
+      tavsif: "Superkar va zamonaviy tezlik",
       rasm: bugatti_img,
-      narxi: "$1 500 000 atrofida",
-      tezlanish: "2.5 soniya",
-      dvigatel: "8.0 litrli W16"
+      narxi: "$2 900 000 atrofida",
+      tezlanish: "2.4 soniya",
+      dvigatel: "8.0 litrli W16 Quad-Turbo"
     },
     {
       id: 2,
-      nomi: "LAMBORCHINI",
+      nomi: "LAMBORGHINI AVENTADOR",
       tavsif: "Kuchli sport sedani va zamonaviy",
       rasm: about_img,
-      narxi: "$250 000 atrofida",
+      narxi: "$420 000 atrofida",
       tezlanish: "2.9 soniya",
-      dvigatel: "V12 kuchli dvigatel"
+      dvigatel: "6.5 litrli V12"
     },
     {
       id: 3,
-      nomi: "GELIK",
-      tavsif: "Kuchli sport sedani va zamonaviy",
+      nomi: "MERCEDES G-CLASS (GELIK)",
+      tavsif: "Yo‘ltanlamas va hashamatli",
       rasm: gelik_img,
-      narxi: "$180 000 atrofida",
+      narxi: "$185 000 atrofida",
       tezlanish: "4.5 soniya",
       dvigatel: "4.0 litrli V8 Biturbo"
     },
     {
       id: 4,
-      nomi: "BMW M5",
-      tavsif: "Kuchli sport sedani va zamonaviy",
+      nomi: "BMW M5 COMPETITION",
+      tavsif: "Tezkor sport sedan",
       rasm: img,
       narxi: "$113,000 – $141,000 atrofida",
       tezlanish: "3.3 soniya",
@@ -50,22 +50,83 @@ export default function Home() {
     },
     {
       id: 5,
-      nomi: "NISSAN",
-      tavsif: "Kuchli sport sedani va zamonaviy",
+      nomi: "NISSAN GT-R",
+      tavsif: "Yapon sport afsonasi",
       rasm: nissan_img,
-      narxi: "$120 000 atrofida",
+      narxi: "$121 000 atrofida",
       tezlanish: "2.8 soniya",
       dvigatel: "3.8 litrli V6 Twin-Turbo"
     },
     {
       id: 6,
-      nomi: "MERSEDES",
-      tavsif: "Kuchli sport sedani va zamonaviy",
+      nomi: "MERCEDES-AMG GT",
+      tavsif: "Zamonaviy sport kupe",
       rasm: mesressades_img,
       narxi: "$150 000 atrofida",
       tezlanish: "3.6 soniya",
       dvigatel: "4.0 litrli V8"
+    },
+    {
+      id: 7,
+      nomi: "PORSCHE 911 TURBO",
+      tavsif: "Klassik va juda chaqqon sportkar",
+      rasm: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800",
+      narxi: "$197 000 atrofida",
+      tezlanish: "2.6 soniya",
+      dvigatel: "3.7 litrli Boxer 6"
+    },
+    {
+      id: 8,
+      nomi: "AUDI R8 V10",
+      tavsif: "Kundalik superkar",
+      rasm: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800",
+      narxi: "$160 000 atrofida",
+      tezlanish: "3.2 soniya",
+      dvigatel: "5.2 litrli V10"
+    },
+    {
+      id: 9,
+      nomi: "FERRARI 488 GTB",
+      tavsif: "Italyan tezkor sportkari",
+      rasm: "https://images.unsplash.com/photo-1592198084033-aade902d1aae?w=800",
+      narxi: "$262 000 atrofida",
+      tezlanish: "3.0 soniya",
+      dvigatel: "3.9 litrli V8 Twin-Turbo"
+    },
+    {
+      id: 10,
+      nomi: "FORD MUSTANG GT",
+      tavsif: "Amerikacha kuchli muskul-kar",
+      rasm: "https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?w=800",
+      narxi: "$55 000 atrofida",
+      tezlanish: "4.1 soniya",
+      dvigatel: "5.0 litrli V8"
+    },
+    {
+      id: 11,
+      nomi: "CHEVROLET CORVETTE Z06",
+      tavsif: "O‘tkir boshqaruvli sportkar",
+      rasm: "https://images.unsplash.com/photo-1617531653332-bd46c24f2068?w=800",
+      narxi: "$112 000 atrofida",
+      tezlanish: "2.6 soniya",
+      dvigatel: "5.5 litrli V8"
+    },
+    {
+      id: 12,
+      nomi: "MCLAREN 720S",
+      tavsif: "Yengil va juda tez superkar",
+      rasm: "https://images.unsplash.com/photo-1621135802920-133df287f89c?w=800",
+      narxi: "$310 000 atrofida",
+      tezlanish: "2.8 soniya",
+      dvigatel: "4.0 litrli V8 Twin-Turbo"
     }
+  ]
+
+  const tepaRasmlar = [
+    { id: 1, rasm: img, nom: "BMW M5" },
+    { id: 2, rasm: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800", nom: "Sport avto" },
+    { id: 3, rasm: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=800", nom: "Tezkor mashina" },
+    { id: 4, rasm: "https://images.unsplash.com/photo-1542362567-891b3e24d6c8?w=800", nom: "Zamonaviy avto" }
   ]
 
   function modalOchish(moshina) {
@@ -75,24 +136,37 @@ export default function Home() {
 
   return (
     <div style={{ padding: "30px 16px", backgroundColor: "#f8fafc", maxWidth: "100%", boxSizing: "border-box" }}>
-      
-      {/* TEPADAGI KATTA RASM */}
-      <div style={{ maxWidth: "1100px", margin: "0 auto 30px" }}>
-        <img
-          src={img}
-          alt="bmw m5"
-          style={{
-            width: "100%",
-            maxWidth: "100%",
-            height: "320px",
-            objectFit: "cover",
-            borderRadius: "14px",
-            display: "block"
-          }}
-        />
+
+      {/* TEPADAGI HAR XIL MASHINA RASMLARI */}
+      <div
+        style={{
+          maxWidth: "1100px",
+          margin: "0 auto 30px",
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "16px",
+          justifyContent: "center"
+        }}
+      >
+        {tepaRasmlar.map((r) => (
+          <img
+            key={r.id}
+            src={r.nom === "BMW M5" ? img : r.rasm}
+            alt={r.nom}
+            style={{
+              width: "250px",
+              maxWidth: "100%",
+              height: "165px",
+              objectFit: "cover",
+              borderRadius: "14px",
+              display: "block",
+              boxShadow: "0 4px 12px rgba(0,0,0,0.06)"
+            }}
+          />
+        ))}
       </div>
 
-      {/* MASHINALAR KARTALARI */}
+      {/* KO‘P MASHINA KARTALARI */}
       <div
         style={{
           maxWidth: "1100px",
@@ -131,10 +205,10 @@ export default function Home() {
                 display: "block"
               }}
             />
-            <h2 style={{ margin: "4px 0 0", color: "#0f172a", fontSize: "20px" }}>
+            <h2 style={{ margin: "4px 0 0", color: "#0f172a", fontSize: "19px" }}>
               {item.nomi}
             </h2>
-            <p style={{ margin: 0, color: "#475569", fontSize: "15px" }}>
+            <p style={{ margin: 0, color: "#475569", fontSize: "14px" }}>
               {item.tavsif}
             </p>
             <Button
