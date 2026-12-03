@@ -1,33 +1,43 @@
-import React, { useState } from 'react'
-import nissan_img from "../../assets/nissan_img.jpg"
-import { Box, Button, Dialog, Stack, TextField, Typography } from "@mui/material"
+import React, { useState } from "react";
+import nissan_img from "../../assets/nissan_img.jpg";
+import { Box, Button, Dialog, Stack, TextField, Typography } from "@mui/material";
 
 export default function Contact() {
-  const [ism, setIsm] = useState("")
-  const [telefon, setTelefon] = useState("")
-  const [xabar, setXabar] = useState("")
-  const [yuborildi, setYuborildi] = useState(false)
+  const [ism, setIsm] = useState("");
+  const [telefon, setTelefon] = useState("");
+  const [xabar, setXabar] = useState("");
+  const [yuborildi, setYuborildi] = useState(false);
 
   const chiroqlar = [
-    "#ef4444", "#22c55e", "#3b82f6", "#f59e0b",
-    "#ec4899", "#06b6d4", "#ef4444", "#22c55e",
-    "#3b82f6", "#f59e0b", "#ec4899", "#06b6d4"
-  ]
+    "#ff2a5f", "#00e676", "#00b0ff", "#ffea00",
+    "#ff4081", "#18ffff", "#ff2a5f", "#00e676",
+    "#00b0ff", "#ffea00", "#ff4081", "#18ffff"
+  ];
 
-  const qorlar = [
-    { left: "7%", delay: "0.2s", size: "16px", duration: "7.8s" },
-    { left: "19%", delay: "1.6s", size: "21px", duration: "9.1s" },
-    { left: "31%", delay: "0.9s", size: "15px", duration: "8.2s" },
-    { left: "44%", delay: "2.1s", size: "22px", duration: "9.5s" },
-    { left: "57%", delay: "1.2s", size: "18px", duration: "7.9s" },
-    { left: "69%", delay: "2.6s", size: "20px", duration: "8.8s" },
-    { left: "82%", delay: "0.6s", size: "17px", duration: "8.5s" },
-    { left: "93%", delay: "1.9s", size: "15px", duration: "7.5s" }
-  ]
+  const belgilar = ["❄", "🎄", "🎁", "✨", "🎆", "❄️", "🎉"];
+
+  const tushadiganlar = Array.from({ length: 48 }, (_, index) => {
+    const left = (index * 2.05) % 98.5;
+    const delay = ((index * 0.34) % 5).toFixed(2);
+    const duration = (3.7 + (index % 5) * 0.8).toFixed(1);
+    const size = 14 + (index % 4) * 3;
+    const belgi = belgilar[index % belgilar.length];
+    const rang = belgi === "❄" || belgi === "❄️" ? "#38bdf8" : "#facc15";
+
+    return {
+      id: index,
+      left: `${left}%`,
+      delay: `${delay}s`,
+      duration: `${duration}s`,
+      size: `${size}px`,
+      belgi,
+      rang
+    };
+  });
 
   function yuborish(e) {
-    e.preventDefault()
-    setYuborildi(true)
+    e.preventDefault();
+    setYuborildi(true);
   }
 
   return (
@@ -35,83 +45,111 @@ export default function Contact() {
       style={{
         position: "relative",
         overflow: "hidden",
-        padding: "20px 16px 48px",
-        backgroundColor: "#f8fafc",
+        width: "100%",
+        minHeight: "100vh",
+        padding: "32px 24px 80px",
+        background: "linear-gradient(180deg, #0f172a 0%, #1e1b4b 45%, #0f172a 100%)",
+        color: "#ffffff",
         maxWidth: "100%",
         boxSizing: "border-box"
       }}
     >
       <style>
         {`
-          @keyframes qorYogishContact {
+          @keyframes contactYogish {
             0% {
-              transform: translateY(-25px) rotate(0deg);
+              transform: translateY(-30px) rotate(0deg);
               opacity: 0.95;
             }
+            50% {
+              transform: translateY(50vh) translateX(-18px) rotate(180deg);
+            }
             100% {
-              transform: translateY(105vh) rotate(180deg);
+              transform: translateY(108vh) translateX(12px) rotate(360deg);
               opacity: 0.2;
             }
           }
 
-          @keyframes chiroqMiltillashContact {
+          @keyframes contactChiroq {
             0%, 100% {
-              transform: scale(1);
+              transform: scale(1) translateY(0px);
               opacity: 1;
             }
             50% {
-              transform: scale(1.25);
-              opacity: 0.55;
+              transform: scale(1.35) translateY(-3px);
+              opacity: 0.5;
             }
+          }
+
+          @keyframes contactSuzish {
+            0%, 100% {
+              transform: translateY(0px);
+            }
+            50% {
+              transform: translateY(-8px);
+            }
+          }
+
+          @keyframes contactTebranish {
+            0%, 100% {
+              transform: rotate(0deg);
+            }
+            25% {
+              transform: rotate(-2deg);
+            }
+            75% {
+              transform: rotate(2deg);
+            }
+          }
+
+          .contact-blok {
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            animation: contactSuzish 4.5s ease-in-out infinite;
+          }
+
+          .contact-blok:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #facc15 !important;
           }
         `}
       </style>
 
-      {/* QOR YOG‘ISHI */}
-      {qorlar.map((qor, index) => (
+      {/* TUSHADIGAN ZARRALAR */}
+      {tushadiganlar.map((item) => (
         <span
-          key={index}
+          key={item.id}
           style={{
             position: "fixed",
-            top: "-25px",
-            left: qor.left,
-            fontSize: qor.size,
-            color: "#38bdf8",
+            top: "-30px",
+            left: item.left,
+            fontSize: item.size,
+            color: item.rang,
             pointerEvents: "none",
             zIndex: 1,
-            animation: `qorYogishContact ${qor.duration} linear infinite`,
-            animationDelay: qor.delay
+            animation: `contactYogish ${item.duration} linear infinite`,
+            animationDelay: item.delay
           }}
         >
-          ❄
+          {item.belgi}
         </span>
       ))}
 
-      {/* BAYRAMONA CONTACT BANNERI */}
+      {/* BANNER */}
       <div
         style={{
           position: "relative",
           zIndex: 2,
-          maxWidth: "960px",
-          margin: "0 auto 24px",
-          padding: "22px 18px",
-          borderRadius: "16px",
-          backgroundColor: "#ffffff",
-          border: "3px solid #dc2626",
-          boxShadow: "0 8px 24px rgba(220, 38, 38, 0.12)",
+          maxWidth: "1360px",
+          margin: "0 auto 28px",
+          padding: "32px 24px",
+          borderRadius: "22px",
+          background: "linear-gradient(135deg, #1e293b 0%, #312e81 100%)",
+          border: "2px solid #ef4444",
           textAlign: "center",
-          boxSizing: "border-box"
+          animation: "contactSuzish 5s ease-in-out infinite"
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "center",
-            gap: "12px",
-            marginBottom: "14px"
-          }}
-        >
+        <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "12px", marginBottom: "16px" }}>
           {chiroqlar.map((rang, i) => (
             <span
               key={i}
@@ -121,48 +159,47 @@ export default function Contact() {
                 borderRadius: "50%",
                 backgroundColor: rang,
                 display: "inline-block",
-                animation: `chiroqMiltillashContact 1.4s ease-in-out infinite`,
-                animationDelay: `${i * 0.15}s`
+                animation: `contactChiroq 1.2s ease-in-out infinite`,
+                animationDelay: `${i * 0.12}s`
               }}
             />
           ))}
         </div>
 
-        <h1 style={{ margin: 0, fontSize: "24px", color: "#dc2626" }}>
+        <h1 style={{ margin: 0, fontSize: "32px", color: "#facc15", animation: "contactTebranish 3s ease-in-out infinite" }}>
           🎁 ALOQA VA YANGI YIL TABRIGI! 🎄
         </h1>
-        <p style={{ margin: "8px 0 0", fontSize: "14px", color: "#15803d", fontWeight: "600" }}>
+        <p style={{ margin: "8px 0 0", fontSize: "16px", color: "#4ade80", fontWeight: "bold" }}>
           ❄️ Bizga yozing yoki bayramona murojaat qoldiring! ✨
         </p>
       </div>
 
-      {/* ASOSIY KONTEYNER */}
+      {/* KONTEYNER */}
       <div
         style={{
           position: "relative",
           zIndex: 2,
-          maxWidth: "960px",
+          maxWidth: "1360px",
           margin: "0 auto",
           display: "flex",
           flexWrap: "wrap",
-          gap: "20px",
+          gap: "24px",
           justifyContent: "center"
         }}
       >
-        {/* CHAP KARTA: RASM VA MA'LUMOT */}
         <div
+          className="contact-blok"
           style={{
-            backgroundColor: "#ffffff",
-            width: "360px",
+            backgroundColor: "#1e293b",
+            width: "400px",
             maxWidth: "100%",
-            padding: "18px",
-            borderRadius: "14px",
-            border: "2px solid #e2e8f0",
-            boxShadow: "0 4px 14px rgba(0,0,0,0.07)",
+            padding: "22px",
+            borderRadius: "18px",
+            border: "2px solid #334155",
             boxSizing: "border-box",
             display: "flex",
             flexDirection: "column",
-            gap: "10px"
+            gap: "12px"
           }}
         >
           <img
@@ -170,42 +207,42 @@ export default function Contact() {
             alt="Bayramona aloqa mashinasi"
             style={{
               width: "100%",
-              height: "170px",
+              height: "200px",
               objectFit: "cover",
-              borderRadius: "10px",
+              borderRadius: "12px",
               display: "block"
             }}
           />
-          <h3 style={{ margin: "4px 0 0", color: "#0f172a" }}>🎄 Bayram aloqa markazi</h3>
-          <p style={{ margin: 0, fontSize: "13px", color: "#475569" }}>
+          <h3 style={{ margin: "4px 0 0", color: "#facc15", fontSize: "20px" }}>🎄 Bayram aloqa markazi</h3>
+          <p style={{ margin: 0, fontSize: "14px", color: "#e2e8f0" }}>
             <strong>Telefon:</strong> +998 90 000 00 00
           </p>
-          <p style={{ margin: 0, fontSize: "13px", color: "#475569" }}>
+          <p style={{ margin: 0, fontSize: "14px", color: "#e2e8f0" }}>
             <strong>Ish vaqti:</strong> Bayram kunlari ham faol ✨
           </p>
-          <p style={{ margin: 0, fontSize: "13px", color: "#15803d", fontWeight: "600" }}>
+          <p style={{ margin: 0, fontSize: "14px", color: "#4ade80", fontWeight: "bold" }}>
             🎁 Yangi yilingiz quvonch va barakaga to‘la bo‘lsin!
           </p>
         </div>
 
-        {/* O‘NG KARTA: FORMA */}
         <form
           onSubmit={yuborish}
+          className="contact-blok"
           style={{
-            backgroundColor: "#ffffff",
-            width: "420px",
+            backgroundColor: "#1e293b",
+            width: "460px",
             maxWidth: "100%",
-            padding: "18px",
-            borderRadius: "14px",
-            border: "2px solid #e2e8f0",
-            boxShadow: "0 4px 14px rgba(0,0,0,0.07)",
+            padding: "22px",
+            borderRadius: "18px",
+            border: "2px solid #334155",
             boxSizing: "border-box",
             display: "flex",
             flexDirection: "column",
-            gap: "14px"
+            gap: "14px",
+            animationDelay: "0.4s"
           }}
         >
-          <h3 style={{ margin: 0, color: "#dc2626" }}>🎉 Xabar yoki tabrik yuborish</h3>
+          <h3 style={{ margin: 0, color: "#facc15", fontSize: "20px" }}>🎉 Xabar yoki tabrik yuborish</h3>
 
           <TextField
             label="Ismingiz"
@@ -213,6 +250,7 @@ export default function Contact() {
             onChange={(e) => setIsm(e.target.value)}
             fullWidth
             required
+            sx={{ input: { color: "#fff" }, label: { color: "#cbd5e1" }, "& .MuiOutlinedInput-root": { "& fieldset": { borderColor: "#64748b" } } }}
           />
 
           <TextField
@@ -221,6 +259,7 @@ export default function Contact() {
             onChange={(e) => setTelefon(e.target.value)}
             fullWidth
             required
+            sx={{ input: { color: "#fff" }, label: { color: "#cbd5e1" }, "& .MuiOutlinedInput-root": { "& fieldset": { borderColor: "#64748b" } } }}
           />
 
           <TextField
@@ -231,15 +270,16 @@ export default function Contact() {
             rows={3}
             fullWidth
             required
+            sx={{ textarea: { color: "#fff" }, label: { color: "#cbd5e1" }, "& .MuiOutlinedInput-root": { "& fieldset": { borderColor: "#64748b" } } }}
           />
 
           <Button
             type="submit"
             variant="contained"
             style={{
-              backgroundColor: "#dc2626",
+              background: "linear-gradient(90deg, #ef4444, #ec4899)",
               fontWeight: "bold",
-              padding: "10px"
+              padding: "11px"
             }}
           >
             BAYRAMONA YUBORISH 🎁
@@ -249,23 +289,23 @@ export default function Contact() {
 
       {/* TASDIQLASH MODALI */}
       <Dialog open={yuborildi} onClose={() => setYuborildi(false)} fullWidth maxWidth="xs">
-        <Box sx={{ p: "20px", backgroundColor: "#ffffff", color: "#0f172a", border: "2px solid #16a34a" }}>
-          <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", mb: "12px" }}>
-            <Typography variant="h6" style={{ fontWeight: "bold", color: "#15803d" }}>
-              🎄 Tabrik qabul qilindi!
-            </Typography>
-            <Button
-              onClick={() => setYuborildi(false)}
-              sx={{ p: "6px 12px", backgroundColor: "#ef4444", color: "#ffffff" }}
-            >
-              CHIQISH
-            </Button>
-          </Stack>
-          <p style={{ margin: 0, color: "#334155", lineHeight: "1.6" }}>
-            Rahmat, <strong>{ism || "do‘stim"}</strong>! Yangi yil kayfiyatingiz doim baland bo‘lsin! 🎆🎁
+        <Box sx={{ p: "22px", backgroundColor: "#1e293b", color: "#ffffff", border: "2px solid #facc15", textAlign: "center" }}>
+          <div style={{ fontSize: "28px", marginBottom: "8px" }}>🎆🎄🎁✨</div>
+          <Typography variant="h6" style={{ fontWeight: "bold", color: "#4ade80", marginBottom: "8px" }}>
+            Tabrik qabul qilindi!
+          </Typography>
+          <p style={{ margin: 0, color: "#e2e8f0", lineHeight: "1.6" }}>
+            Rahmat, <strong>{ism || "do‘stim"}</strong>! Yangi yil kayfiyatingiz doim baland bo‘lsin! 🎉
           </p>
+          <Button
+            variant="contained"
+            onClick={() => setYuborildi(false)}
+            style={{ marginTop: "16px", width: "100%", backgroundColor: "#22c55e", color: "#0f172a", fontWeight: "bold" }}
+          >
+            YOPISH
+          </Button>
         </Box>
       </Dialog>
     </div>
-  )
+  );
 }
