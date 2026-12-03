@@ -11,6 +11,15 @@ export default function Home() {
   const [opendialog, setopendialog] = useState(false)
   const [tanlangan, setTanlangan] = useState(null)
 
+  const qoshimchaRasmlar = [
+    { id: 1, rasm: bugatti_img, nom: "Bugatti" },
+    { id: 2, rasm: about_img, nom: "Sport avto" },
+    { id: 3, rasm: gelik_img, nom: "Gelik" },
+    { id: 4, rasm: nissan_img, nom: "Nissan" },
+    { id: 5, rasm: mesressades_img, nom: "Mersedes" },
+    { id: 6, rasm: img, nom: "BMW M5" }
+  ]
+
   const mashinalar = [
     {
       id: 1,
@@ -83,12 +92,7 @@ export default function Home() {
       }}
     >
       {/* YUQORI KATTA RASM */}
-      <div
-        style={{
-          maxWidth: "960px",
-          margin: "0 auto 28px"
-        }}
-      >
+      <div style={{ maxWidth: "960px", margin: "0 auto 24px" }}>
         <img
           src={img}
           alt="Asosiy mashina rasmi"
@@ -107,7 +111,7 @@ export default function Home() {
       <div
         style={{
           maxWidth: "960px",
-          margin: "0 auto",
+          margin: "0 auto 32px",
           display: "flex",
           flexWrap: "wrap",
           gap: "20px",
@@ -159,6 +163,35 @@ export default function Home() {
               KORISH
             </Button>
           </div>
+        ))}
+      </div>
+
+      {/* PASTDAGI BO‘SH JOY UCHUN QO‘SHIMCHA RASMLAR */}
+      <div
+        style={{
+          maxWidth: "960px",
+          margin: "0 auto",
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "16px",
+          justifyContent: "center"
+        }}
+      >
+        {qoshimchaRasmlar.map((r) => (
+          <img
+            key={r.id}
+            src={r.rasm}
+            alt={r.nom}
+            style={{
+              width: "290px",
+              maxWidth: "100%",
+              height: "150px",
+              objectFit: "cover",
+              borderRadius: "10px",
+              display: "block",
+              boxShadow: "0 2px 8px rgba(0,0,0,0.06)"
+            }}
+          />
         ))}
       </div>
 
